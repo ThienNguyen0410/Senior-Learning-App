@@ -1,129 +1,163 @@
 import React from "react";
-import { View, ScrollView, Text, Image, TouchableOpacity, } from "react-native";
+import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-export default (props:any) => {
+import {useRouter} from "expo-router"
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+
+const styles = StyleSheet.create({
+	container: {
+		flex: 1,
+		backgroundColor: "#FFFFFF",
+	},
+	scrollView: {
+		flex: 1,
+		backgroundColor: "#0FF017",
+	},
+	contentSection: {
+		backgroundColor: "#E3F2FD",
+		paddingTop: screenHeight * 0.08,
+		paddingBottom: screenHeight * 0.5,
+	},
+	congratulationBox: {
+		alignItems: "center",
+		marginBottom: screenHeight * 0.06,
+	},
+	congratulationText: {
+		color: "#000000",
+		fontSize: screenWidth * 0.1,
+		textAlign: "center",
+		width: screenWidth * 0.8,
+	},
+	resultBox: {
+		alignItems: "center",
+		marginBottom: screenHeight * 0.08,
+	},
+	resultText: {
+		color: "#000000",
+		fontSize: screenWidth * 0.08,
+		fontWeight: "bold",
+	},
+	progressRow: {
+		flexDirection: "row",
+		alignItems: "center",
+		marginBottom: screenHeight * 0.1,
+		marginHorizontal: screenWidth * 0.12,
+	},
+	progressBar: {
+		height: screenHeight * 0.05,
+		width: screenWidth * 0.6,
+		backgroundColor: "#E0E0E0",
+		borderColor: "#000000",
+		borderRadius: 20,
+		borderWidth: 1,
+		marginRight: screenWidth * 0.05,
+	},
+	percentageText: {
+		color: "#000000",
+		fontSize: screenWidth * 0.08,
+	},
+	actionRow: {
+		flexDirection: "row",
+		justifyContent: "space-between",
+		alignItems: "center",
+		marginBottom: screenHeight * 0.4,
+		marginLeft: screenWidth * 0.06,
+		marginRight: screenWidth * 0.03,
+	},
+	actionButton: {
+		borderRadius: 50,
+		paddingVertical: screenHeight * 0.012,
+		paddingHorizontal: screenWidth * 0.04,
+	},
+	retryButton: {
+		backgroundColor: "#1A237E",
+	},
+	continueButton: {
+		backgroundColor: "#1E5E21",
+	},
+	actionButtonText: {
+		color: "#FFFFFF",
+		fontSize: screenWidth * 0.08,
+		fontWeight: "bold",
+	},
+});
+
+export default function ResultScreen() {
+	const route = useRoute() as any;
+	const router = useRouter();
+	
+	// Get params from route
+	const correctCount = route.params?.correctCount || 0;
+	const totalQuestions = route.params?.totalQuestions || 10;
+	const percentage = route.params?.percentage || 0;
+	const status = route.params?.status || 'fail';
+
+	const handleRetry = () => {
+		router.push("/(tabs)/test");
+	};
+
+	const handleContinue = () => {
+		router.replace("/(tabs)/index");
+	};
+
+	// Calculate progress bar width
+	const progressWidth = (percentage / 100) * (screenWidth * 0.6);
+
 	return (
 		<SafeAreaView 
-			style={{
-				flex: 1,
-				backgroundColor: "#FFFFFF",
-			}}>
+			style={styles.container}>
 			<ScrollView  
-				style={{
-					flex: 1,
-					backgroundColor: "#0FF017",
-				}}>
+				style={styles.scrollView}
+				contentContainerStyle={{ flexGrow: 1 }}>
 				<View 
-					style={{
-						backgroundColor: "#E3F2FD",
-						paddingTop: 71,
-					}}>
+					style={styles.contentSection}>
 					<View 
-						style={{
-							alignItems: "center",
-							marginBottom: 48,
-						}}>
+						style={styles.congratulationBox}>
 						<Text 
-							style={{
-								color: "#000000",
-								fontSize: 40,
-								textAlign: "center",
-								width: 293,
-							}}>
-							{"Chúc mừng bạn hoàn thành bài kiểm tra"}
+							style={styles.congratulationText}>
+							{status === 'pass' ? "Chúc mừng bạn đạt yêu cầu!" : "Bạn cần cố gắng hơn!"}
 						</Text>
 					</View>
 					<View 
-						style={{
-							alignItems: "center",
-							marginBottom: 64,
-						}}>
+						style={styles.resultBox}>
 						<Text 
-							style={{
-								color: "#000000",
-								fontSize: 32,
-								fontWeight: "bold",
-							}}>
-							{"Số câu đúng: 8/10"}
+							style={styles.resultText}>
+							{`Số câu đúng: ${correctCount}/${totalQuestions}`}
 						</Text>
 					</View>
 					<View 
-						style={{
-							flexDirection: "row",
-							alignItems: "center",
-							marginBottom: 82,
-							marginHorizontal: 47,
-						}}>
+						style={styles.progressRow}>
 						<View 
-							style={{
-								height: 41,
-								flex: 1,
-								backgroundColor: "#FFFFFF",
-								borderColor: "#000000",
-								borderRadius: 20,
-								borderWidth: 1,
-								marginLeft: 11,
-								marginRight: 21,
-							}}>
+							style={[styles.progressBar, { overflow: 'hidden' }]}>
+							<View 
+								style={{
+									height: '100%',
+									width: progressWidth,
+									backgroundColor: status === 'pass' ? '#4CAF50' : '#FF9800',
+									borderRadius: 20,
+								}}>
+							</View>
 						</View>
 						<Text 
-							style={{
-								color: "#000000",
-								fontSize: 32,
-							}}>
-							{"80%"}
+							style={styles.percentageText}>
+							{`${percentage}%`}
 						</Text>
-						<Image
-							source = {{uri: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/114f500e-f988-47b4-8576-a8c029a93ebf"}} 
-							resizeMode = {"stretch"}
-							style={{
-								position: "absolute",
-								top: 0,
-								bottom: 0,
-								left: 0,
-								width: 174,
-								alignSelf: "stretch",
-							}}
-						/>
 					</View>
 					<View 
-						style={{
-							flexDirection: "row",
-							justifyContent: "space-between",
-							alignItems: "center",
-							marginBottom: 355,
-							marginLeft: 23,
-							marginRight: 12,
-						}}>
+						style={styles.actionRow}>
 						<TouchableOpacity 
-							style={{
-								backgroundColor: "#1A237E",
-								borderRadius: 50,
-								paddingVertical: 9,
-								paddingHorizontal: 16,
-							}} onPress={()=>alert('Pressed!')}>
+							style={[styles.actionButton, styles.retryButton]} 
+							onPress={handleRetry}>
 							<Text 
-								style={{
-									color: "#FFFFFF",
-									fontSize: 32,
-									fontWeight: "bold",
-								}}>
+								style={styles.actionButtonText}>
 								{"Làm lại"}
 							</Text>
 						</TouchableOpacity>
 						<TouchableOpacity 
-							style={{
-								backgroundColor: "#1E5E21",
-								borderRadius: 50,
-								paddingVertical: 7,
-								paddingHorizontal: 8,
-							}} onPress={()=>alert('Pressed!')}>
+							style={[styles.actionButton, styles.continueButton]} 
+							onPress={handleContinue}>
 							<Text 
-								style={{
-									color: "#FFFFFF",
-									fontSize: 32,
-									fontWeight: "bold",
-								}}>
+								style={styles.actionButtonText}>
 								{"Tiếp tục"}
 							</Text>
 						</TouchableOpacity>
@@ -131,5 +165,5 @@ export default (props:any) => {
 				</View>
 			</ScrollView>
 		</SafeAreaView>
-	)
+	);
 }

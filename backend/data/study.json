@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "word": "cat",
+    "type": "n",
+    "meaning": "con mèo",
+    "pronunciation": "/kæt/",
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1245b7b8-448a-4b95-973b-a93e64f78b50",
+    "audio": "https://example.com/cat.mp3"
+  },
+  {
+    "id": 2,
+    "word": "dog",
+    "type": "n",
+    "meaning": "con chó",
+    "pronunciation": "/dɔːg/",
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1245b7b8-448a-4b95-973b-a93e64f78b50",
+    "audio": "https://example.com/dog.mp3"
+  },
+  {
+    "id": 3,
+    "word": "apple",
+    "type": "n",
+    "meaning": "quả táo",
+    "pronunciation": "/ˈæpl/",
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1245b7b8-448a-4b95-973b-a93e64f78b50",
+    "audio": "https://example.com/apple.mp3"
+  },
+  {
+    "id": 4,
+    "word": "book",
+    "type": "n",
+    "meaning": "cuốn sách",
+    "pronunciation": "/bʊk/",
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1245b7b8-448a-4b95-973b-a93e64f78b50",
+    "audio": "https://example.com/book.mp3"
+  },
+  {
+    "id": 5,
+    "word": "house",
+    "type": "n",
+    "meaning": "ngôi nhà",
+    "pronunciation": "/haʊs/",
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1245b7b8-448a-4b95-973b-a93e64f78b50",
+    "audio": "https://example.com/house.mp3"
+  }
+]

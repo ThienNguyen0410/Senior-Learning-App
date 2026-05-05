@@ -1,153 +1,120 @@
+import { router } from "expo-router";
 import React from "react";
-import { View, ScrollView, Text, Image, TouchableOpacity } from "react-native";
+import { Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import {router} from "expo-router"
+
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+
+const styles = StyleSheet.create({
+	container: {
+		flex: 1,
+		backgroundColor: "#FFFFFF",
+	},
+	scrollView: {
+		flex: 1,
+		backgroundColor: "#E3F2FD",
+		paddingTop: screenHeight * 0.06,
+	},
+	headerBox: {
+		backgroundColor: "#F0FDF4",
+		borderRadius: 20,
+		paddingTop: screenHeight * 0.035,
+		paddingHorizontal: screenWidth * 0.055,
+		marginBottom: screenHeight * 0.03,
+		marginHorizontal: screenWidth * 0.06,
+	},
+	headerText: {
+		color: "#000000",
+		fontSize: screenWidth * 0.12,
+		textAlign: "center",
+		marginBottom: screenHeight * 0.02,
+	},
+	languageCard: {
+		flexDirection: "row",
+		justifyContent: "flex-end",
+		backgroundColor: "#FFFFFF",
+		borderRadius: 20,
+		marginBottom: screenHeight * 0.1,
+		marginHorizontal: screenWidth * 0.06,
+		shadowColor: "#00000040",
+		shadowOpacity: 0.3,
+		shadowOffset: {
+			width: 0,
+			height: 4
+		},
+		shadowRadius: 4,
+		elevation: 4,
+		paddingVertical: screenHeight * 0.02,
+		paddingHorizontal: screenWidth * 0.03,
+	},
+	languageText: {
+		color: "#1F2937",
+		fontSize: screenWidth * 0.1,
+		flex: 1,
+		textAlignVertical: "center",
+	},
+	languageImage: {
+		width: screenWidth * 0.22,
+		height: screenWidth * 0.22,
+	},
+});
+
 export default (props:any) => {
 	return (
 		<SafeAreaView 
-			style={{
-				flex: 1,
-				backgroundColor: "#FFFFFF",
-			}}>
+			style={styles.container}>
 			<ScrollView  
-				style={{
-					flex: 1,
-					backgroundColor: "#E3F2FD",
-					paddingTop: 60,
-				}}>
+				style={styles.scrollView}
+				contentContainerStyle={{ paddingBottom: screenHeight * 0.05 }}>
 				<View 
-					style={{
-						backgroundColor: "#F0FDF4",
-						borderRadius: 20,
-						paddingTop: 36,
-						paddingHorizontal: 25,
-						marginBottom: 26,
-						marginHorizontal: 23,
-					}}>
+					style={styles.headerBox}>
 					<Text 
-						style={{
-							color: "#000000",
-							fontSize: 48,
-							textAlign: "center",
-							marginBottom: 19,
-						}}>
+						style={styles.headerText}>
 						{"Hôm nay bạn muốn học gì?"}
 					</Text>
 				</View>
 				<View 
-					style={{
-						flexDirection: "row",
-						justifyContent: "flex-end",
-						backgroundColor: "#FFFFFF",
-						borderRadius: 20,
-						marginBottom: 86,
-						marginHorizontal: 23,
-						shadowColor: "#00000040",
-						shadowOpacity: 0.3,
-						shadowOffset: {
-						    width: 0,
-						    height: 4
-						},
-						shadowRadius: 4,
-						elevation: 4,
-					}}>
-                    <TouchableOpacity onPress = {() => router.push("/Module")}>
+					style={styles.languageCard}>
+                    <TouchableOpacity onPress = {() => router.push("/Module")} style={{flex: 1, justifyContent: 'center', paddingRight: screenWidth * 0.03}}>
                         <Text 
-                            style={{
-                                color: "#1F2937",
-                                fontSize: 40,
-                                marginTop: 23,
-                                marginRight: 20,
-                            }}>
+                            style={styles.languageText}>
                             {"Tiếng Anh"}
                         </Text>
                     </TouchableOpacity>
 					<Image
 						source = {{uri: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/c61521e3-fdfd-48d6-82d2-496e683c85c8"}} 
 						resizeMode = {"stretch"}
-						style={{
-							width: 95,
-							height: 95,
-							marginVertical: 5,
-						}}
+						style={styles.languageImage}
 					/>
 				</View>
 				<View 
-					style={{
-						flexDirection: "row",
-						justifyContent: "flex-end",
-						alignItems: "center",
-						backgroundColor: "#FFFFFF",
-						borderRadius: 20,
-						paddingVertical: 4,
-						marginBottom: 86,
-						marginHorizontal: 23,
-						shadowColor: "#00000040",
-						shadowOpacity: 0.3,
-						shadowOffset: {
-						    width: 0,
-						    height: 4
-						},
-						shadowRadius: 4,
-						elevation: 4,
-					}}>
+					style={styles.languageCard}>
 
-                    <TouchableOpacity onPress = {() => router.push("/Module")}>
+                    <TouchableOpacity onPress = {() => router.push("/Module")} style={{flex: 1, justifyContent: 'center', paddingRight: screenWidth * 0.03}}>
                         <Text 
-                            style={{
-                                color: "#1F2937",
-                                fontSize: 40,
-                                marginRight: 7,
-                            }}>
+                            style={styles.languageText}>
                             {"Tiếng Trung"}
                         </Text>
                     </TouchableOpacity>
 					<Image
 						source = {{uri: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/a4c72145-dc06-4ffb-bad6-2ec94da630c3"}} 
 						resizeMode = {"stretch"}
-						style={{
-							width: 95,
-							height: 95,
-						}}
+						style={styles.languageImage}
 					/>
 				</View>
 				<View 
-					style={{
-						flexDirection: "row",
-						justifyContent: "flex-end",
-						backgroundColor: "#FFFFFF",
-						borderRadius: 20,
-						marginBottom: 48,
-						marginHorizontal: 19,
-						shadowColor: "#00000040",
-						shadowOpacity: 0.3,
-						shadowOffset: {
-						    width: 0,
-						    height: 4
-						},
-						shadowRadius: 4,
-						elevation: 4,
-					}}>
+					style={styles.languageCard}>
 
-                    <TouchableOpacity onPress={() => router.push("/Module")}>
+                    <TouchableOpacity onPress={() => router.push("/Module")} style={{flex: 1, justifyContent: 'center', paddingRight: screenWidth * 0.03}}>
                         <Text 
-                            style={{
-                                color: "#1F2937",
-                                fontSize: 40,
-                                marginTop: 35,
-                                marginRight: 12,
-                            }}>
+                            style={styles.languageText}>
                             {"Tiếng Nhật"}
                         </Text>
                     </TouchableOpacity>
 					<Image
 						source = {{uri: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/59113fcb-1dc7-4eef-892c-70948ff5bb9a"}} 
 						resizeMode = {"stretch"}
-						style={{
-							width: 95,
-							height: 95,
-							marginVertical: 10,
-						}}
+						style={styles.languageImage}
 					/>
 				</View>
 			</ScrollView>
