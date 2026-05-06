@@ -16,20 +16,14 @@
 //         headerShown: false,
 //         tabBarButton: HapticTab,
 //       }}>
-//        <Tabs>
 //       <Tabs.Screen name="index" options={{ title: "Home" }} />
-
 //       <Tabs.Screen name="test" options={{ href: null }} />
 //       <Tabs.Screen name="study" options={{ href: null }} />
 //       <Tabs.Screen name="topic" options={{ href: null }} />
-//       <Tabs.Screen name="module" options={{ href: null }} />
+//       <Tabs.Screen name="Module" options={{ href: null }} />
 //       <Tabs.Screen name="option" options={{ href: null }} />
 //       <Tabs.Screen name="result" options={{ href: null }} />
 //       <Tabs.Screen name="practice" options={{ href: null }} />
 //     </Tabs>
-
-//     </Tabs>
-
-  
 //   );
 // }

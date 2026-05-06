@@ -1,11 +1,11 @@
+import { Audio } from 'expo-av';
 import * as Speech from 'expo-speech';
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Dimensions, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import {Audio} from 'expo-av'
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
-const API_URL = "http://192.168.1.50:3000/api";
+const API_URL = "http://172.18.112.91:3000/api";
 
 const styles = StyleSheet.create({
 	container: {

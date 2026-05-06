@@ -5,7 +5,7 @@ import { ActivityIndicator, Alert, Dimensions, ScrollView, StyleSheet, Text, Tou
 import { SafeAreaView } from "react-native-safe-area-context";
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
-const API_URL = "http://192.168.1.50:3000/api";
+const API_URL = "http://172.18.112.91:3000/api";
 
 const styles = StyleSheet.create({
 	container: {
@@ -229,10 +229,13 @@ export default function TestScreen() {
 
 	const handleExit = () => {
 		Alert.alert("Xác nhận", "Bạn có chắc muốn thoát mà chưa nộp bài?", [
-			{ text: "Hủy", onPress: () => {} },
-			{ text: "Thoát", onPress: () => router.push("/(tabs)/index" as never) }
+			{ text: "Hủy", style: "cancel" },
+			{ 
+			text: "Thoát", 
+			onPress: () => router.replace("/(tabs)") 
+			}
 		]);
-	};
+		};
 
 	if (loading && !currentQuestion) {
 		return (

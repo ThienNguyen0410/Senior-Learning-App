@@ -1,8 +1,16 @@
 import React from "react";
-import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+	Dimensions,
+	ScrollView,
+	StyleSheet,
+	Text,
+	TouchableOpacity,
+	View
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import {useRouter} from "expo-router"
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+import { useRouter, useLocalSearchParams } from "expo-router";
+
+const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
 
 const styles = StyleSheet.create({
 	container: {
@@ -83,81 +91,82 @@ const styles = StyleSheet.create({
 });
 
 export default function ResultScreen() {
-	const route = useRoute() as any;
 	const router = useRouter();
-	
-	// Get params from route
-	const correctCount = route.params?.correctCount || 0;
-	const totalQuestions = route.params?.totalQuestions || 10;
-	const percentage = route.params?.percentage || 0;
-	const status = route.params?.status || 'fail';
 
+	// ✅ Lấy params đúng cách (Expo Router)
+	const params = useLocalSearchParams();
+
+	const correctCount = Number(params.correctCount) || 0;
+	const totalQuestions =  10;
+	const percentage = Number(correctCount/totalQuestions) || 0;
+	const status = params.status || "fail";
+
+	// 🔄 Retry
 	const handleRetry = () => {
-		router.push("/(tabs)/test");
+		router.replace("/test"); // ❗ không dùng (tabs)
 	};
 
+	// ➡️ Continue
 	const handleContinue = () => {
-		router.replace("/(tabs)/index");
+		router.replace("/"); // ❗ về index
 	};
 
-	// Calculate progress bar width
-	const progressWidth = (percentage / 100) * (screenWidth * 0.6);
+	// 📊 Progress bar
+	const progressWidth = (percentage ) * (screenWidth * 0.6);
 
 	return (
-		<SafeAreaView 
-			style={styles.container}>
-			<ScrollView  
+		<SafeAreaView style={styles.container}>
+			<ScrollView
 				style={styles.scrollView}
-				contentContainerStyle={{ flexGrow: 1 }}>
-				<View 
-					style={styles.contentSection}>
-					<View 
-						style={styles.congratulationBox}>
-						<Text 
-							style={styles.congratulationText}>
-							{status === 'pass' ? "Chúc mừng bạn đạt yêu cầu!" : "Bạn cần cố gắng hơn!"}
+				contentContainerStyle={{ flexGrow: 1 }}
+			>
+				<View style={styles.contentSection}>
+					<View style={styles.congratulationBox}>
+						<Text style={styles.congratulationText}>
+							{status === "pass"
+								? "Chúc mừng bạn đạt yêu cầu!"
+								: "Bạn cần cố gắng hơn!"}
 						</Text>
 					</View>
-					<View 
-						style={styles.resultBox}>
-						<Text 
-							style={styles.resultText}>
+
+					<View style={styles.resultBox}>
+						<Text style={styles.resultText}>
 							{`Số câu đúng: ${correctCount}/${totalQuestions}`}
 						</Text>
 					</View>
-					<View 
-						style={styles.progressRow}>
-						<View 
-							style={[styles.progressBar, { overflow: 'hidden' }]}>
-							<View 
+
+					<View style={styles.progressRow}>
+						<View style={[styles.progressBar, { overflow: "hidden" }]}>
+							<View
 								style={{
-									height: '100%',
+									height: "100%",
 									width: progressWidth,
-									backgroundColor: status === 'pass' ? '#4CAF50' : '#FF9800',
+									backgroundColor:
+										status === "pass" ? "#4CAF50" : "#FF9800",
 									borderRadius: 20,
-								}}>
-							</View>
+								}}
+							/>
 						</View>
-						<Text 
-							style={styles.percentageText}>
-							{`${percentage}%`}
+						<Text style={styles.percentageText}>
+							{`${percentage*100}%`}
 						</Text>
 					</View>
-					<View 
-						style={styles.actionRow}>
-						<TouchableOpacity 
-							style={[styles.actionButton, styles.retryButton]} 
-							onPress={handleRetry}>
-							<Text 
-								style={styles.actionButtonText}>
+
+					<View style={styles.actionRow}>
+						<TouchableOpacity
+							style={[styles.actionButton, styles.retryButton]}
+							onPress={handleRetry}
+						>
+							<Text style={styles.actionButtonText}>
 								{"Làm lại"}
 							</Text>
 						</TouchableOpacity>
-						<TouchableOpacity 
-							style={[styles.actionButton, styles.continueButton]} 
-							onPress={handleContinue}>
-							<Text 
-								style={styles.actionButtonText}>
+
+						<TouchableOpacity
+							style={[styles.actionButton, styles.continueButton]}
+							onPress={handleContinue}
+						>
+							<Text style={styles.actionButtonText}>
 								{"Tiếp tục"}
 							</Text>
 						</TouchableOpacity>
