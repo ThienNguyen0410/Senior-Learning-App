@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "questionId": 1,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Con mèo là?",
+    "options": ["A. Cat", "B. Dog", "C. Fish", "D. Pig"],
+    "correctAnswer": 0,
+    "explanation": "Cat là từ tiếng Anh chỉ con mèo"
+  },
+  {
+    "id": 2,
+    "questionId": 2,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Con chó được gọi là gì?",
+    "options": ["A. Cat", "B. Dog", "C. Fish", "D. Pig"],
+    "correctAnswer": 1,
+    "explanation": "Dog là từ tiếng Anh chỉ con chó"
+  },
+  {
+    "id": 3,
+    "questionId": 3,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Quả táo tiếng Anh là gì?",
+    "options": ["A. Cat", "B. Apple", "C. Fish", "D. Pig"],
+    "correctAnswer": 1,
+    "explanation": "Apple là từ tiếng Anh chỉ quả táo"
+  },
+  {
+    "id": 4,
+    "questionId": 4,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Ngôi nhà là gì?",
+    "options": ["A. House", "B. Dog", "C. Fish", "D. Pig"],
+    "correctAnswer": 0,
+    "explanation": "House là từ tiếng Anh chỉ ngôi nhà"
+  },
+  {
+    "id": 5,
+    "questionId": 5,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Cuốn sách tiếng Anh là gì?",
+    "options": ["A. Book", "B. Dog", "C. Fish", "D. Pig"],
+    "correctAnswer": 0,
+    "explanation": "Book là từ tiếng Anh chỉ cuốn sách"
+  },
+  {
+    "id": 6,
+    "questionId": 6,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Con cá là gì?",
+    "options": ["A. Cat", "B. Dog", "C. Fish", "D. Pig"],
+    "correctAnswer": 2,
+    "explanation": "Fish là từ tiếng Anh chỉ con cá"
+  },
+  {
+    "id": 7,
+    "questionId": 7,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Con lợn tiếng Anh là gì?",
+    "options": ["A. Cat", "B. Dog", "C. Fish", "D. Pig"],
+    "correctAnswer": 3,
+    "explanation": "Pig là từ tiếng Anh chỉ con lợn"
+  },
+  {
+    "id": 8,
+    "questionId": 8,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Bàn tay là gì?",
+    "options": ["A. Hand", "B. Dog", "C. Fish", "D. Pig"],
+    "correctAnswer": 0,
+    "explanation": "Hand là từ tiếng Anh chỉ bàn tay"
+  },
+  {
+    "id": 9,
+    "questionId": 9,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Cái bàn là gì?",
+    "options": ["A. Table", "B. Dog", "C. Fish", "D. Pig"],
+    "correctAnswer": 0,
+    "explanation": "Table là từ tiếng Anh chỉ cái bàn"
+  },
+  {
+    "id": 10,
+    "questionId": 10,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09c82fa0-7b49-43e6-9878-c386999b2d9f",
+    "question": "Cái ghế tiếng Anh là gì?",
+    "options": ["A. Chair", "B. Dog", "C. Fish", "D. Pig"],
+    "correctAnswer": 0,
+    "explanation": "Chair là từ tiếng Anh chỉ cái ghế"
+  }
+]

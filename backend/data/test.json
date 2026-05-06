@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "question": "Cat nghĩa là?",
+    "options": ["A. Mèo", "B. Chó", "C. Cá", "D. Bò"],
+    "correctAnswer": 0,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  },
+  {
+    "id": 2,
+    "question": "Dog là gì?",
+    "options": ["A. Mèo", "B. Chó", "C. Cá", "D. Bò"],
+    "correctAnswer": 1,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  },
+  {
+    "id": 3,
+    "question": "Apple nghĩa là?",
+    "options": ["A. Quả cam", "B. Quả táo", "C. Quả lê", "D. Quả nho"],
+    "correctAnswer": 1,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  },
+  {
+    "id": 4,
+    "question": "Book là gì?",
+    "options": ["A. Cuốn sách", "B. Cái bàn", "C. Cái bút", "D. Cái ghế"],
+    "correctAnswer": 0,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  },
+  {
+    "id": 5,
+    "question": "House nghĩa là?",
+    "options": ["A. Quán cà phê", "B. Nhà hàng", "C. Ngôi nhà", "D. Bệnh viện"],
+    "correctAnswer": 2,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  },
+  {
+    "id": 6,
+    "question": "Fish là gì?",
+    "options": ["A. Mèo", "B. Chó", "C. Cá", "D. Bò"],
+    "correctAnswer": 2,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  },
+  {
+    "id": 7,
+    "question": "Hand nghĩa là?",
+    "options": ["A. Chân", "B. Tay", "C. Đầu", "D. Tai"],
+    "correctAnswer": 1,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  },
+  {
+    "id": 8,
+    "question": "Table là gì?",
+    "options": ["A. Cái bàn", "B. Cái ghế", "C. Cái tủ", "D. Cái giường"],
+    "correctAnswer": 0,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  },
+  {
+    "id": 9,
+    "question": "Chair nghĩa là?",
+    "options": ["A. Cái bàn", "B. Cái ghế", "C. Cái tủ", "D. Cái giường"],
+    "correctAnswer": 1,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  },
+  {
+    "id": 10,
+    "question": "Pen là gì?",
+    "options": ["A. Cái bút chì", "B. Cái bút mực", "C. Cái bút", "D. Cái bút bi"],
+    "correctAnswer": 3,
+    "image": "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf633915-0430-45b2-92d4-0abe2eb3880f"
+  }
+]
